@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% block content %}
+<h1>New bill</h1>
+<div class="row"><input id="scan" placeholder="Scan or type barcode, then Enter" autofocus></div>
+<form method="post" id="bill">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <div id="lines"></div>
+  <p><button type="button" class="plain" id="add">+ Add item</button></p>
+  <div class="row"><label>Discount % <input name="discount" id="discount" type="number" min="0" max="100" step="0.01" value="0"></label></div>
+  <p class="total">Total: Rs <span id="total">0.00</span></p>
+  <button>Create bill</button>
+</form>
+<template id="line">
+  <div class="row line">
+    <select name="product_id"><option value="">Select product</option>
+      {% for p in products %}<option value="{{ p.product_id }}" data-price="{{ p.unit_price }}" data-barcode="{{ p.barcode or '' }}">{{ p.name }} - Rs {{ "%.2f"|format(p.unit_price) }} ({{ p.stock_qty }} left)</option>{% endfor %}
+    </select>
+    <input name="quantity" type="number" min="1" value="1">
+    <button type="button" class="plain">Remove</button>
+  </div>
+</template>
+<script src="{{ url_for('static', filename='billing.js') }}"></script>
+{% endblock %}

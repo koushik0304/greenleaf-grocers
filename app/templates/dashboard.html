@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block content %}
+<h1>Dashboard <small>last 30 days</small></h1>
+<div class="kpis">
+  <div class="card">Total revenue<b>Rs {{ "{:,.0f}".format(k.revenue) }}</b></div>
+  <div class="card">Average bill<b>Rs {{ "{:,.0f}".format(k.average_bill) }}</b></div>
+  <div class="card">Stock turnover<b>{{ k.turnover }}</b></div>
+  <div class="card">Low-stock items<b>{{ k.low_stock }}</b></div>
+  <div class="card">Top category ({{ k.top_category }})<b>{{ k.top_share }}%</b></div>
+</div>
+<h2>Low-stock alerts</h2>
+<div class="scroll"><table><tr><th>Product</th><th>Stock</th><th>Reorder level</th></tr>
+{% for r in low.itertuples() %}<tr><td>{{ r.name }}</td><td>{{ r.stock_qty }}</td><td>{{ r.reorder_level }}</td></tr>
+{% else %}<tr><td colspan="3">No low-stock items.</td></tr>{% endfor %}</table></div>
+<h2>Expired or expiring within 15 days</h2>
+<div class="scroll"><table><tr><th>Product</th><th>Stock</th><th>Expiry date</th></tr>
+{% for r in expiry.itertuples() %}<tr><td>{{ r.name }}</td><td>{{ r.stock_qty }}</td><td>{{ r.expiry_date }}</td></tr>
+{% else %}<tr><td colspan="3">Nothing expiring soon.</td></tr>{% endfor %}</table></div>
+{% endblock %}

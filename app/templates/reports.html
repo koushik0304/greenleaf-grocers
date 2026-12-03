@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block content %}
+<h1>Reports</h1>
+<form class="row">
+  <select name="report">{% for key, r in reports.items() %}<option value="{{ key }}" {% if key == name %}selected{% endif %}>{{ r[0] }}</option>{% endfor %}</select>
+  <label>From <input type="date" name="start" value="{{ start }}"></label>
+  <label>To <input type="date" name="end" value="{{ end }}"></label>
+  <select name="view"><option value="revenue">Revenue view</option>
+    <option value="quantity" {% if view == 'quantity' %}selected{% endif %}>Quantity view</option></select>
+  <button>Show</button>
+  <button name="format" value="csv" class="plain">Export CSV</button>
+</form>
+<p>Selected period: revenue <b>Rs {{ "{:,.2f}".format(k.revenue) }}</b>, bills <b>{{ k.bills }}</b>, average bill <b>Rs {{ "{:,.2f}".format(k.average_bill) }}</b></p>
+{% if image %}<img src="{{ image }}" alt="{{ reports[name][0] }} chart">{% endif %}
+<div class="scroll"><table><tr>{% for c in columns %}<th>{{ c.replace('_',' ')|capitalize }}</th>{% endfor %}</tr>
+{% for row in rows %}<tr>{% for v in row %}<td>{{ v }}</td>{% endfor %}</tr>
+{% else %}<tr><td colspan="{{ columns|length }}">No data for this selection.</td></tr>{% endfor %}</table></div>
+{% endblock %}

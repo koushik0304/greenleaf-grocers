@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block content %}
+<div class="card">
+  <h1>GreenLeaf Grocers</h1>
+  <p>Bill #{{ sale.sale_id }} | {{ sale.sale_date }} {{ sale.sale_time }} | Cashier: {{ sale.username }}</p>
+  <div class="scroll"><table><tr><th>Item</th><th>Qty</th><th>Price</th><th>Amount</th></tr>
+  {% for i in items %}<tr><td>{{ i.name }}</td><td>{{ i.quantity }}</td><td>{{ "%.2f"|format(i.price) }}</td><td>{{ "%.2f"|format(i.amount) }}</td></tr>{% endfor %}
+  </table></div>
+  <p>Subtotal: Rs {{ "%.2f"|format(subtotal) }}<br>Discount: {{ sale.discount_pct }}%</p>
+  <p class="total">Total: Rs {{ "%.2f"|format(sale.total_amount) }}</p>
+</div>
+<p class="row noprint"><button onclick="window.print()">Print / Save as PDF</button>
+<a href="{{ url_for('main.bill_csv', sale_id=sale.sale_id) }}">Download CSV</a>
+<a href="{{ url_for('main.billing') }}">New bill</a></p>
+{% endblock %}
