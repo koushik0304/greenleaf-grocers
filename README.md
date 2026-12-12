@@ -22,6 +22,13 @@ Use `python seed_data.py --reset` to rebuild the data. This deletes the existing
 
 These are demo passwords. Change them before any real use.
 
+## Streamlit version
+```bash
+streamlit run streamlit_app.py
+```
+It uses the same database and business logic. On first run it creates the sample data.
+The screenshots below show the Flask version.
+
 ## Features
 - Role-based login with hashed passwords and CSRF protection
 - Add, edit, delete, search and filter products; CSV import and export
